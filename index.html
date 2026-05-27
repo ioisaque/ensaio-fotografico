@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000">
+  <meta name="description" content="Victória's PhotoShoot — apresentação">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/avif" href="assets/icon.avif">
+  <link rel="apple-touch-icon" href="assets/icon.avif">
+  <title>Victória's PhotoShoot</title>
+  <link rel="stylesheet" href="assets/css/index.css">
+</head>
+<body>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="title-intro" id="intro">
+      <div class="intro-card">
+        <span class="type">15 anos · PhotoShoot</span>
+        <h2 class="subject">Victória Costa</h2>
+        <p class="photographer">Fotógrafa · Wislayne Caroline</p>
+      </div>
+    </div>
+    <div class="shutter" id="shutter">
+      <div class="blade top"></div>
+      <div class="blade bottom"></div>
+    </div>
+    <div class="rec">REC</div>
+    <div class="qrcode-wrap" id="qrcodeWrap">
+      <img id="qrcodeImg" src="assets/icon.avif" alt="QR Code">
+    </div>
+    <div class="pause-overlay" id="pauseOverlay" aria-hidden="true">
+      <div class="pause-overlay-inner">
+        <span class="pause-icon">❚❚</span>
+        <span class="pause-label">PAUSED</span>
+      </div>
+    </div>
+    <div class="viewfinder"></div>
+    <div class="main-frame" id="mainFrame"></div>
+    <div id="paparazziLayer"></div>
+    <div class="section-card" id="sectionCard">
+      <div class="section-card-inner">
+        <span class="look" id="sectionLook">Look 01</span>
+        <h2 id="sectionTitle">Vermelho</h2>
+        <p class="count" id="sectionCount"></p>
+      </div>
+    </div>
+    <div class="flash" id="flash"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <p class="counter" id="counter">001 / 225</p>
+  </div>
+  <div class="filter-zone" id="filterZone">
+    <nav class="filters" id="filters" aria-label="Configurações">
+      <button type="button" data-filter="all" class="active">Todas</button>
+      <button type="button" data-filter="vertical">Verticais</button>
+      <button type="button" data-filter="horizontal">Horizontais</button>
+      <button type="button" id="coverToggle" data-cover="off">Cover OFF</button>
+      <button type="button" data-duration="2000">2s</button>
+      <button type="button" data-duration="2550" class="active">2.5s</button>
+      <button type="button" data-duration="3000">3s</button>
+      <button type="button" data-duration="4000">4s</button>
+      <button type="button" data-duration="5000">5s</button>
+      <label class="filter-field">
+        <span>QR</span>
+        <input type="url" id="qrcodeInput" value="https://isaque.it" autocomplete="url">
+      </label>
+    </nav>
+  </div>
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

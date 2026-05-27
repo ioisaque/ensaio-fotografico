@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Galeria do ensaio fotográfico — looks em vestido rosa, verde e vermelho.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/avif" href="assets/icon.avif">
+  <link rel="apple-touch-icon" href="assets/icon.avif">
+  <title>Ensaio Fotográfico</title>
+  <link rel="stylesheet" href="assets/css/galeria.css">
+</head>
+<body>
+  <div class="shutter-line top" id="shutterTop"></div>
+  <div class="shutter-line bottom" id="shutterBottom"></div>
+  <div class="flash" id="flash"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="hero" id="top">
+    <p class="hero-label">Portfólio · 2025</p>
+    <h1>Ensaio<em>Fotográfico</em></h1>
+    <p class="hero-count" id="totalCount"></p>
+    <div class="scroll-hint">
+      <span></span>
+      Explorar
+    </div>
+  </header>
+
+  <nav class="sticky-nav" id="nav">
+    <a href="#rosa" data-section="rosa">Rosa</a>
+    <a href="#verde" data-section="verde">Verde</a>
+    <a href="#vermelho" data-section="vermelho">Vermelho</a>
+  </nav>
+
+  <main id="galleries"></main>
+
+  <footer>— fim do ensaio —</footer>
+
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="Fechar">&times;</button>
+    <button type="button" class="lightbox-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <img id="lbImg" src="assets/icon.avif" alt="">
+    <button type="button" class="lightbox-next" id="lbNext" aria-label="Próxima">›</button>
+    <p class="lightbox-caption" id="lbCaption"></p>
+  </div>
+
+  <script src="assets/js/galeria.js"></script>
+</body>
+</html>

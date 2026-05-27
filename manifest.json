@@ -1,0 +1,21 @@
+{
+  "id": "ensaio-fotografico",
+  "name": "Ensaio 15anos Victória",
+  "short_name": "Ensaio",
+  "description": "Galeria do ensaio fotográfico de 15 ANOS da Victória Costa.",
+  "lang": "pt-BR",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FFFFFF",
+  "background_color": "#A00022",
+  "icons": [
+    {
+      "src": "assets/icon.avif",
+      "sizes": "512x512",
+      "type": "image/avif",
+      "purpose": "any"
+    }
+  ]
+}

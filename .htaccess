@@ -1,0 +1,46 @@
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ $1 [R=301,L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/avif avif
+</IfModule>
+
+# Cache: images 1 day; HTML/CSS/JS and the rest — fresh on every load
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-cache, no-store, must-revalidate"
+  Header always set Pragma "no-cache"
+  Header always set Expires "0"
+
+  <FilesMatch "\.(?i)(jpe?g|png|gif|webp|avif|svg|ico|bmp|tiff?|heic|heif)$">
+    Header always set Cache-Control "public, max-age=86400"
+    Header always unset Pragma
+    Header always unset Expires
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 0 seconds"
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/png "access plus 1 day"
+  ExpiresByType image/gif "access plus 1 day"
+  ExpiresByType image/webp "access plus 1 day"
+  ExpiresByType image/avif "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 1 day"
+  ExpiresByType image/x-icon "access plus 1 day"
+  ExpiresByType image/bmp "access plus 1 day"
+  ExpiresByType image/tiff "access plus 1 day"
+  ExpiresByType image/heic "access plus 1 day"
+  ExpiresByType image/heif "access plus 1 day"
+</IfModule>
