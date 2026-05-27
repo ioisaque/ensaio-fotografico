@@ -102,19 +102,62 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 10;
+  padding: clamp(2.75rem, 7vmin, 5rem) clamp(2.5rem, 6vmin, 4.5rem)
+    clamp(6rem, 16vh, 9rem);
+  box-sizing: border-box;
 }
-.main-frame img {
-  max-width: 92vw;
-  max-height: 88vh;
+.stage-slot {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.photo-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+  overflow: visible;
+  padding: clamp(2.5rem, 10vmin, 75rem);
+  box-sizing: border-box;
+}
+.stage-slot > .paparazzi-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.photo-stack > img {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
   opacity: 0;
   filter: contrast(1.05) saturate(1.02);
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
   transition: opacity 0.35s ease-out;
 }
-body.cover-on .main-frame img {
-  width: 100vw;
-  height: 100vh;
+body.cover-on .stage-slot {
+  width: 100%;
+  height: 100%;
+}
+body.cover-on .photo-stack {
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+}
+body.cover-on .photo-stack > img {
+  width: 100%;
+  height: 100%;
   max-width: none;
   max-height: none;
   object-fit: cover;
@@ -123,22 +166,22 @@ body.cover-on .main-frame img {
 body.cover-on .viewfinder {
   opacity: 0;
 }
-.main-frame img.show {
+.photo-stack > img.show {
   opacity: 1;
 }
-.main-frame img.show.anim-pop {
+.photo-stack > img.show.anim-pop {
   animation: mainPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.main-frame img.show.anim-slide-l {
+.photo-stack > img.show.anim-slide-l {
   animation: mainSlideL 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.main-frame img.show.anim-slide-r {
+.photo-stack > img.show.anim-slide-r {
   animation: mainSlideR 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.main-frame img.show.anim-zoom {
+.photo-stack > img.show.anim-zoom {
   animation: mainZoom 0.55s ease-out forwards;
 }
-.main-frame img.show.anim-whip {
+.photo-stack > img.show.anim-whip {
   animation: mainWhip 0.4s cubic-bezier(0.12, 0.8, 0.2, 1) forwards;
 }
 @keyframes mainZoom {
@@ -195,24 +238,43 @@ body.cover-on .viewfinder {
 }
 .paparazzi {
   position: absolute;
-  z-index: 15;
+  z-index: 1;
   overflow: hidden;
   opacity: 0;
   box-shadow: 0 8px 36px rgba(0, 0, 0, 0.8);
   border: 2px solid rgba(255, 255, 255, 0.25);
 }
 .paparazzi img {
+  display: block;
+  opacity: 1;
+  filter: contrast(1.1) saturate(1.08);
+}
+.paparazzi.pap-square {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.paparazzi.pap-square img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.1) saturate(1.08);
+}
+.paparazzi.pap-natural {
+  width: fit-content;
+  height: fit-content;
+}
+.paparazzi.pap-natural img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 .paparazzi.pap-bang {
   animation: papBangIn 0.5s ease-out forwards;
 }
 .paparazzi.pap-bang.stay {
   opacity: 1;
-  transform: scale(1) rotate(var(--pr, 0deg));
+  transform: scale(2) rotate(var(--pr, 0deg));
   animation: none;
 }
 .paparazzi.pap-bang.stay.fade-out {
@@ -572,6 +634,11 @@ body.paused .pause-overlay {
   border-color: #f5d76e;
   color: #000;
   background: rgba(245, 215, 110, 0.9);
+}
+.filters button.square-on-active {
+  border-color: #8ec5ff;
+  color: #000;
+  background: rgba(142, 197, 255, 0.9);
 }
 .filters .filter-field {
   display: flex;
