@@ -27,6 +27,8 @@ const QRCODE_API = 'https://cdn.isaque.it/qrcode/?color=FFF&margin=0&txt=';
 const DEFAULT_QRCODE = 'https://isaque.it';
 const DEFAULT_MAIN_MS = 2550;
 const CORNER_FADE_MS = 500;
+const INTRO_MIN_MS = 3200;
+const INTRO_FADE_MS = 1600;
 
 const MAIN_ANIMS = ['anim-pop', 'anim-slide-l', 'anim-slide-r', 'anim-zoom', 'anim-whip'];
 const CORNER_SPOTS = [
@@ -458,8 +460,16 @@ let photosPreloadPromise = null;
 function preloadImage(file) {
   return new Promise(resolve => {
     const img = new Image();
-    img.onload = img.onerror = () => resolve();
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    img.onload = finish;
+    img.onerror = finish;
     img.src = BASE + file;
+    if (img.complete) finish();
   });
 }
 
@@ -550,8 +560,12 @@ async function run() {
   }
 
   if (id === 1) {
-    setTimeout(() => intro.classList.add('hide'), 3800);
-    await Promise.all([wait(4200), preloadAllPhotos()]);
+    const introStart = performance.now();
+    await preloadAllPhotos();
+    const introLeft = INTRO_MIN_MS - (performance.now() - introStart);
+    if (introLeft > 0) await wait(introLeft);
+    intro.classList.add('hide');
+    await wait(INTRO_FADE_MS);
     shutter.classList.add('open');
   }
 
