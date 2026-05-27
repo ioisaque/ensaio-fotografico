@@ -304,6 +304,7 @@ function fadeToBlack() {
 
 function doFlash(sec, style) {
   flash.className = 'flash';
+  flash.style.background = style === 'tint' && sec ? sec.accent : '#fff';
   void flash.offsetWidth;
   if (style === 'double') flash.classList.add('double');
   else if (style === 'strobe') flash.classList.add('strobe');
@@ -316,7 +317,7 @@ function pickCornerSpots(count) {
   return [...CORNER_SPOTS].sort(() => Math.random() - 0.5).slice(0, count);
 }
 
-function spawnCorner(file, spot) {
+function spawnCorner(file, spot, sec, flashStyle) {
   syncPaparazziLayer();
   const layerW = paparazziLayer.offsetWidth;
   const layerH = paparazziLayer.offsetHeight;
@@ -324,8 +325,9 @@ function spawnCorner(file, spot) {
   const maxW = Math.round(layerW * 0.24);
   const maxH = Math.round(layerH * 0.28);
   const el = document.createElement('div');
-  el.className = 'paparazzi pap-bang' + (squareCornersOn ? ' pap-square' : ' pap-natural');
+  el.className = 'paparazzi' + (squareCornersOn ? ' pap-square' : ' pap-natural');
   el.style.setProperty('--pr', spot.rot + 'deg');
+  el.style.visibility = 'hidden';
   if (squareCornersOn) {
     el.style.width = squareSize + 'px';
     el.style.height = squareSize + 'px';
@@ -336,7 +338,11 @@ function spawnCorner(file, spot) {
   const img = document.createElement('img');
   img.src = BASE + file;
   img.alt = '';
+  const papFlash = document.createElement('span');
+  papFlash.className = 'pap-flash';
+  papFlash.setAttribute('aria-hidden', 'true');
   el.appendChild(img);
+  el.appendChild(papFlash);
   paparazziLayer.appendChild(el);
   const place = () => {
     const overlap = 0.14;
@@ -374,8 +380,15 @@ function spawnCorner(file, spot) {
     if (el.style.top) el.style.top = (parseFloat(el.style.top) + dy) + 'px';
     else if (el.style.bottom) el.style.bottom = (parseFloat(el.style.bottom) - dy) + 'px';
   };
-  if (squareCornersOn || img.complete) place();
-  else img.onload = place;
+  const bang = () => {
+    place();
+    el.style.visibility = '';
+    doFlash(sec, flashStyle);
+    el.classList.add('pap-bang');
+    void el.offsetWidth;
+  };
+  if (img.complete) bang();
+  else img.onload = bang;
 }
 
 function fadeOutCorners() {
@@ -390,8 +403,7 @@ async function cornerBang(corners, sec) {
   const spots = pickCornerSpots(corners.length);
   for (let i = 0; i < corners.length; i++) {
     const flashStyle = i === 0 ? 'burst' : (chance(0.3) ? 'strobe' : (chance(0.25) ? 'double' : 'tint'));
-    doFlash(sec, flashStyle === 'tint' ? 'tint' : flashStyle);
-    spawnCorner(corners[i].file, spots[i]);
+    spawnCorner(corners[i].file, spots[i], sec, flashStyle);
     await wait(160 + Math.random() * 100);
   }
   paparazziLayer.querySelectorAll('.paparazzi').forEach(el => el.classList.add('stay'));

@@ -243,6 +243,15 @@ body.cover-on .viewfinder {
   opacity: 0;
   box-shadow: 0 8px 36px rgba(0, 0, 0, 0.8);
   border: 2px solid rgba(255, 255, 255, 0.25);
+  transform-origin: center center;
+}
+.paparazzi .pap-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
 }
 .paparazzi img {
   display: block;
@@ -270,7 +279,10 @@ body.cover-on .viewfinder {
   object-fit: contain;
 }
 .paparazzi.pap-bang {
-  animation: papBangIn 0.5s ease-out forwards;
+  animation: papBangIn 0.2s ease-out forwards;
+}
+.paparazzi.pap-bang .pap-flash {
+  animation: papLocalFlash 0.28s ease-out forwards;
 }
 .paparazzi.pap-bang.stay {
   opacity: 1;
@@ -283,17 +295,31 @@ body.cover-on .viewfinder {
 @keyframes papBangIn {
   0% {
     opacity: 0;
-    transform: scale(0.55) rotate(var(--pr, 0deg));
+    transform: scale(2) rotate(var(--pr, 0deg));
+    filter: brightness(2.6);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.45);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(var(--pr, 0deg));
+    transform: scale(2) rotate(var(--pr, 0deg));
+    filter: brightness(1);
+  }
+}
+@keyframes papLocalFlash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
   }
 }
 @keyframes papFadeOut {
   to {
     opacity: 0;
-    transform: scale(1.02) rotate(var(--pr, 0deg));
+    transform: scale(2) rotate(var(--pr, 0deg));
   }
 }
 .flash {
