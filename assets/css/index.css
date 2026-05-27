@@ -563,7 +563,24 @@ body.paused .pause-overlay {
   font-size: clamp(5rem, 10vw, 12vw);
   color: #ffffff;
   line-height: 0.95;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.85rem;
+}
+.title-intro .preload-progress {
+  width: min(280px, 72vw);
+  margin: 0 0 1.2rem;
+}
+.title-intro .preload-progress-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.title-intro .preload-progress-fill {
+  height: 100%;
+  width: 0;
+  background: #009f35;
+  border-radius: 1px;
+  transition: width 0.12s ease-out;
 }
 .title-intro .photographer {
   font-family: "Cormorant Garamond", serif;

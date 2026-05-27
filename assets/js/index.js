@@ -13,6 +13,8 @@ const sectionTitle = document.getElementById('sectionTitle');
 const sectionCount = document.getElementById('sectionCount');
 const counter = document.getElementById('counter');
 const intro = document.getElementById('intro');
+const preloadProgress = document.getElementById('preloadProgress');
+const preloadProgressFill = document.getElementById('preloadProgressFill');
 const stageEl = document.getElementById('stage');
 const stageSlot = document.getElementById('stageSlot');
 const durationButtons = document.querySelectorAll('.filters button[data-duration]');
@@ -450,13 +452,44 @@ async function showBeat(main, corners) {
   }
 }
 
-function preloadAhead(playlist, i) {
-  for (let j = 1; j <= 5; j++) {
-    const n = playlist[(i + j) % playlist.length];
-    if (!n) continue;
+let photosPreloaded = false;
+let photosPreloadPromise = null;
+
+function preloadImage(file) {
+  return new Promise(resolve => {
     const img = new Image();
-    img.src = BASE + n.file;
+    img.onload = img.onerror = () => resolve();
+    img.src = BASE + file;
+  });
+}
+
+function setPreloadProgress(done, total) {
+  const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  if (preloadProgressFill) preloadProgressFill.style.width = pct + '%';
+  if (preloadProgress) preloadProgress.setAttribute('aria-valuenow', String(pct));
+}
+
+function preloadAllPhotos() {
+  if (photosPreloaded) {
+    setPreloadProgress(ALL_PHOTOS.length, ALL_PHOTOS.length);
+    return Promise.resolve();
   }
+  if (!photosPreloadPromise) {
+    const total = ALL_PHOTOS.length;
+    let done = 0;
+    setPreloadProgress(0, total);
+    photosPreloadPromise = Promise.all(
+      ALL_PHOTOS.map(p =>
+        preloadImage(p.file).then(() => {
+          done++;
+          setPreloadProgress(done, total);
+        })
+      )
+    ).then(() => {
+      photosPreloaded = true;
+    });
+  }
+  return photosPreloadPromise;
 }
 
 function restartShow() {
@@ -518,7 +551,7 @@ async function run() {
 
   if (id === 1) {
     setTimeout(() => intro.classList.add('hide'), 3800);
-    await wait(4200);
+    await Promise.all([wait(4200), preloadAllPhotos()]);
     shutter.classList.add('open');
   }
 
@@ -538,7 +571,6 @@ async function run() {
 
       counter.textContent =
         String(i + 1).padStart(3, '0') + ' / ' + String(playlist.length).padStart(3, '0');
-      preloadAhead(playlist, i);
 
       await showBeat(main, corners);
 
@@ -571,5 +603,5 @@ applySquareCornersMode();
 applyViewportLayout();
 lastViewportLandscape = viewportIsLandscape();
 updateQrcodeImage();
-ALL_PHOTOS.slice(0, 8).forEach(p => { new Image().src = BASE + p.file; });
+preloadAllPhotos();
 run();
